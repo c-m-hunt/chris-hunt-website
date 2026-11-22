@@ -1,8 +1,21 @@
 {
-  "generatedAt": "2026-11-21T04:14:25.912Z",
+  "generatedAt": "2026-11-22T04:14:45.115Z",
   "username": "cmhunt",
   "profileUrl": "https://untappd.com/user/cmhunt",
   "checkins": [
+    {
+      "id": "1616667015",
+      "url": "https://untappd.com/user/cmhunt/checkin/1616667015",
+      "checkedInAt": "2026-11-21T14:34:44.000Z",
+      "beer": "Luma",
+      "brewery": "Lacons Brewery",
+      "venue": "North Walsham RFC",
+      "rating": 3.5,
+      "comment": "",
+      "imageUrl": null,
+      "beerLabel": "https://assets.untappd.com/site/beer_logos/beer-6633911_34358_sm.jpeg",
+      "breweryLabel": "https://assets.untappd.com/site/brewery_logos/brewery-61882_a6bda.jpeg"
+    },
     {
       "id": "1610416701",
       "url": "https://untappd.com/user/cmhunt/checkin/1610416701",
@@ -639,19 +652,6 @@
       "imageUrl": null,
       "beerLabel": "https://assets.untappd.com/site/beer_logos/beer-1957050_b6545_sm.jpeg",
       "breweryLabel": "https://assets.untappd.com/site/assets/images/temp/badge-brewery-default.png"
-    },
-    {
-      "id": "1530157164",
-      "url": "https://untappd.com/user/cmhunt/checkin/1530157164",
-      "checkedInAt": "2025-11-22T14:15:14.000Z",
-      "beer": "Solar Flare",
-      "brewery": "Tindall Brewery",
-      "venue": "Naval & Military Club",
-      "rating": 3.5,
-      "comment": "",
-      "imageUrl": null,
-      "beerLabel": "https://assets.untappd.com/site/beer_logos/beer-5214196_dff5e_sm.jpeg",
-      "breweryLabel": "https://assets.untappd.com/site/brewery_logos/brewery-194422_a8e1b.jpeg"
     }
   ],
   "stats": {
@@ -681,14 +681,22 @@
     ]
   },
   "lifetime": {
-    "totalCheckins": 590,
-    "uniqueBeers": 431,
-    "totalBadges": 619,
+    "totalCheckins": 591,
+    "uniqueBeers": 432,
+    "totalBadges": 623,
     "totalFriends": 10,
     "daysSinceFirstCheckin": null,
     "firstCheckinAt": null
   },
   "badges": [
+    {
+      "id": "1438901034",
+      "name": "Gluten-Free",
+      "description": "Get that gluten out of here! Thankfully these days, even if you can’t eat gluten, you can still enjoy a refreshing gluten-free brew. That's 5 different Gluten Free beers. Try 5 more for Level 2.",
+      "imageUrl": "https://assets.untappd.com/badges/bdg_GlutenFree_lg.jpg",
+      "earnedAt": "2026-11-21T14:34:45.000Z",
+      "level": 1
+    },
     {
       "id": "1432164274",
       "name": "Untappd 16th Anniversary",
@@ -698,18 +706,18 @@
       "level": null
     },
     {
-      "id": "1430131516",
-      "name": "Get Them To the Greek",
-      "description": "Greece, known for its wine and ouzo, is home to a growing number of local breweries. While not as widely spread outside the country, the local offerings will sure delight. That's 5 different beers from a brewery from Greece! Try 5 more for Level 2!",
-      "imageUrl": "https://assets.untappd.com/badges/bdg_GetToGreek_lg.jpg",
-      "earnedAt": "2026-10-15T15:07:17.000Z",
-      "level": 1
-    },
-    {
       "id": "1430131517",
       "name": "Baking in Balkan",
       "description": "The craft industry is booming in this area, time to celebrate! That's 5 different beers from one of the following countries: Albania, Bosnia and Herzegovina, Bulgaria, Croatia, Greece, Kosovo, Montenegro, North Macedonia, Romania, Serbia, or Slovenia. Try 5 more for Level 2!",
       "imageUrl": "https://assets.untappd.com/badges/bdg_baking-in-balkan_lg.jpg",
+      "earnedAt": "2026-10-15T15:07:17.000Z",
+      "level": 1
+    },
+    {
+      "id": "1430131516",
+      "name": "Get Them To the Greek",
+      "description": "Greece, known for its wine and ouzo, is home to a growing number of local breweries. While not as widely spread outside the country, the local offerings will sure delight. That's 5 different beers from a brewery from Greece! Try 5 more for Level 2!",
+      "imageUrl": "https://assets.untappd.com/badges/bdg_GetToGreek_lg.jpg",
       "earnedAt": "2026-10-15T15:07:17.000Z",
       "level": 1
     },
@@ -775,14 +783,6 @@
       "description": "Wow, just wow! Our little Untappd community has grown far beyond our wildest dreams, and we would like to express our heartfelt gratitude to every single one of you for helping us reach 150,000 followers on Instagram. To honor this achievement, we are rolling out the “150K” badge. Make sure you're following us @untappd!",
       "imageUrl": "https://assets.untappd.com/promo/aaef4965b6_UTC-150KFollowers-2026_1000x1000_(1).png",
       "earnedAt": "2026-02-28T12:13:28.000Z",
-      "level": null
-    },
-    {
-      "id": "1364776821",
-      "name": "Recappd – January 10, 2026",
-      "description": "You’ve unlocked today’s Recappd badge! Any drink you check in helps power your faction as we race toward choosing the next Untappd icon. Explore your year in beer at Recappd and come back tomorrow!",
-      "imageUrl": "https://assets.untappd.com/badges/bdg_Recappd_Daily.png",
-      "earnedAt": "2026-01-10T13:03:17.000Z",
       "level": null
     }
   ],
