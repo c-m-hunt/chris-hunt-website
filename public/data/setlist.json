@@ -1,8 +1,21 @@
 {
-  "generatedAt": "2026-12-04T04:15:41.486Z",
+  "generatedAt": "2026-12-05T04:15:53.263Z",
   "username": "cmhunt",
-  "totalAttended": 91,
+  "totalAttended": 92,
   "gigs": [
+    {
+      "id": "63480a3f",
+      "date": "2026-12-03",
+      "artist": "Hard‐Fi",
+      "artistMbid": "46d18823-6a15-49ee-8376-c5f7a49530a6",
+      "artistImageUrl": null,
+      "artistSpotifyUrl": null,
+      "venue": "O2 Academy Brixton",
+      "city": "London",
+      "country": "United Kingdom",
+      "tour": "Sweating Someone Else's Fever",
+      "setlistUrl": "https://www.setlist.fm/setlist/hardfi/2026/o2-academy-brixton-london-england-63480a3f.html"
+    },
     {
       "id": "637e9eb7",
       "date": "2026-11-03",
