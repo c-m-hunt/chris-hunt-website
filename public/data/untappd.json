@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T04:14:31.513Z",
+  "generatedAt": "2026-12-09T04:17:47.172Z",
   "username": "cmhunt",
   "profileUrl": "https://untappd.com/user/cmhunt",
   "checkins": [
@@ -46,8 +46,8 @@
       "id": "1609559511",
       "url": "https://untappd.com/user/cmhunt/checkin/1609559511",
       "checkedInAt": "2026-10-18T18:24:40.000Z",
-      "beer": "Nissos (Νήσος) Pilsner",
-      "brewery": "Cyclades Microbrewery at Tinos island",
+      "beer": "Pilsner",
+      "brewery": "Nissos / Νήσος",
       "venue": "Kazanema",
       "rating": 3.5,
       "comment": "",
@@ -124,8 +124,8 @@
       "id": "1608466613",
       "url": "https://untappd.com/user/cmhunt/checkin/1608466613",
       "checkedInAt": "2026-10-15T15:07:16.000Z",
-      "beer": "Nissos (Νήσος) Pilsner",
-      "brewery": "Cyclades Microbrewery at Tinos island",
+      "beer": "Pilsner",
+      "brewery": "Nissos / Νήσος",
       "venue": "Untappd at Home",
       "rating": 3,
       "comment": "",
@@ -675,7 +675,7 @@
         "count": 2
       },
       {
-        "name": "Cyclades Microbrewery at Tinos island",
+        "name": "Nissos / Νήσος",
         "count": 2
       }
     ]
