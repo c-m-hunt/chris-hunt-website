@@ -1,8 +1,21 @@
 {
-  "generatedAt": "2026-12-11T04:20:01.455Z",
+  "generatedAt": "2026-12-12T04:18:17.497Z",
   "username": "cmhunt",
-  "totalAttended": 92,
+  "totalAttended": 93,
   "gigs": [
+    {
+      "id": "434ea353",
+      "date": "2026-12-09",
+      "artist": "Ocean Colour Scene",
+      "artistMbid": "601d793d-7e96-4bb6-b4a6-712d5c926259",
+      "artistImageUrl": null,
+      "artistSpotifyUrl": null,
+      "venue": "The O2 Arena",
+      "city": "London",
+      "country": "United Kingdom",
+      "tour": "Moseley Shoals 30th Anniversary",
+      "setlistUrl": "https://www.setlist.fm/setlist/ocean-colour-scene/2026/the-o2-arena-london-england-434ea353.html"
+    },
     {
       "id": "63480a3f",
       "date": "2026-12-03",
