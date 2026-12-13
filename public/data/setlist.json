@@ -1,8 +1,21 @@
 {
-  "generatedAt": "2026-12-12T04:18:17.497Z",
+  "generatedAt": "2026-12-13T04:18:57.044Z",
   "username": "cmhunt",
-  "totalAttended": 93,
+  "totalAttended": 94,
   "gigs": [
+    {
+      "id": "5b713348",
+      "date": "2026-12-11",
+      "artist": "Jamie T",
+      "artistMbid": "bc883961-64d4-46b3-8b1c-64009854291c",
+      "artistImageUrl": null,
+      "artistSpotifyUrl": null,
+      "venue": "OVO Arena Wembley",
+      "city": "London",
+      "country": "United Kingdom",
+      "tour": "Ghosts",
+      "setlistUrl": "https://www.setlist.fm/setlist/jamie-t/2026/ovo-arena-wembley-london-england-5b713348.html"
+    },
     {
       "id": "434ea353",
       "date": "2026-12-09",
