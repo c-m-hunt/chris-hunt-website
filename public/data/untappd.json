@@ -1,8 +1,34 @@
 {
-  "generatedAt": "2026-12-17T04:13:23.870Z",
+  "generatedAt": "2026-12-18T04:13:37.559Z",
   "username": "cmhunt",
   "profileUrl": "https://untappd.com/user/cmhunt",
   "checkins": [
+    {
+      "id": "1622135988",
+      "url": "https://untappd.com/user/cmhunt/checkin/1622135988",
+      "checkedInAt": "2026-12-17T19:55:54.000Z",
+      "beer": "Off Menu IPA",
+      "brewery": "Camden Town Brewery",
+      "venue": "Camden Town Brewery",
+      "rating": 3.25,
+      "comment": "",
+      "imageUrl": null,
+      "beerLabel": "https://assets.untappd.com/site/beer_logos/beer-3496260_b24fc_sm.jpeg",
+      "breweryLabel": "https://assets.untappd.com/site/brewery_logos/brewery-10433_81dff.jpeg"
+    },
+    {
+      "id": "1622118585",
+      "url": "https://untappd.com/user/cmhunt/checkin/1622118585",
+      "checkedInAt": "2026-12-17T18:56:36.000Z",
+      "beer": "Kaleido",
+      "brewery": "Camden Town Brewery",
+      "venue": "Camden Town Brewery",
+      "rating": 3.5,
+      "comment": "",
+      "imageUrl": null,
+      "beerLabel": "https://assets.untappd.com/site/beer_logos/beer-5690870_c500b_sm.jpeg",
+      "breweryLabel": "https://assets.untappd.com/site/brewery_logos/brewery-10433_81dff.jpeg"
+    },
     {
       "id": "1616667015",
       "url": "https://untappd.com/user/cmhunt/checkin/1616667015",
@@ -626,32 +652,6 @@
       "imageUrl": null,
       "beerLabel": "https://assets.untappd.com/site/beer_logos/beer-4369391_f21c2_sm.jpeg",
       "breweryLabel": "https://assets.untappd.com/site/brewery_logos/brewery-241_baeae.jpeg"
-    },
-    {
-      "id": "1534355099",
-      "url": "https://untappd.com/user/cmhunt/checkin/1534355099",
-      "checkedInAt": "2025-12-10T18:56:42.000Z",
-      "beer": "Eazy",
-      "brewery": "Camden Town Brewery",
-      "venue": "Camden Beer Hall",
-      "rating": 3.5,
-      "comment": "",
-      "imageUrl": null,
-      "beerLabel": "https://assets.untappd.com/site/beer_logos/beer-5245838_0873a_sm.jpeg",
-      "breweryLabel": "https://assets.untappd.com/site/brewery_logos/brewery-10433_81dff.jpeg"
-    },
-    {
-      "id": "1534351690",
-      "url": "https://untappd.com/user/cmhunt/checkin/1534351690",
-      "checkedInAt": "2025-12-10T18:43:18.000Z",
-      "beer": "Crafty Apple",
-      "brewery": "Crafty Blends",
-      "venue": "Camden Beer Hall",
-      "rating": 3,
-      "comment": "",
-      "imageUrl": null,
-      "beerLabel": "https://assets.untappd.com/site/beer_logos/beer-1957050_b6545_sm.jpeg",
-      "breweryLabel": "https://assets.untappd.com/site/assets/images/temp/badge-brewery-default.png"
     }
   ],
   "stats": {
@@ -659,11 +659,11 @@
     "averageRating": 3.24,
     "topBreweries": [
       {
-        "name": "Athenian Brewery",
-        "count": 3
+        "name": "Camden Town Brewery",
+        "count": 4
       },
       {
-        "name": "Camden Town Brewery",
+        "name": "Athenian Brewery",
         "count": 3
       },
       {
@@ -681,9 +681,9 @@
     ]
   },
   "lifetime": {
-    "totalCheckins": 591,
-    "uniqueBeers": 432,
-    "totalBadges": 623,
+    "totalCheckins": 593,
+    "uniqueBeers": 433,
+    "totalBadges": 625,
     "totalFriends": 10,
     "daysSinceFirstCheckin": null,
     "firstCheckinAt": null
