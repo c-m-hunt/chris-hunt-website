@@ -1,103 +1,82 @@
-import { Fragment, useState, type ReactNode } from 'react'
-import { Heart, MessageCircle, Repeat, Eye } from 'lucide-react'
-import { twitter } from '../data/twitter'
-import { instagram } from '../data/instagram'
-import { untappd } from '../data/untappd'
-import { SectionHeader } from '../components/SectionHeader'
+import { useState, type ReactNode } from 'react'
 import { EmptyState } from '../components/EmptyState'
+import { Scoreboard } from '../components/Scoreboard'
+import { SectionHeader, Subhead } from '../components/SectionHeader'
+import { Thumb } from '../components/Thumb'
+import { instagram } from '../data/instagram'
+import { twitter } from '../data/twitter'
+import { untappd } from '../data/untappd'
+import { formatDate, formatNumber, plural } from '../lib/format'
+import type { InstagramPost } from '../types/instagram'
 
-type Tab = 'twitter' | 'instagram' | 'untappd'
-
-const TWEET_TOKEN_RE = /(https?:\/\/\S+|@\w{1,15})/g
+const POSTS_SHOWN = 8
 
 function linkifyTweet(text: string): ReactNode[] {
-  const out: ReactNode[] = []
-  let last = 0
-  let key = 0
-  let m: RegExpExecArray | null
-  while ((m = TWEET_TOKEN_RE.exec(text)) !== null) {
-    if (m.index > last) {
-      out.push(<Fragment key={key++}>{text.slice(last, m.index)}</Fragment>)
-    }
-    const token = m[0]
-    const href = token.startsWith('@') ? `https://x.com/${token.slice(1)}` : token
-    out.push(
-      <a key={key++} href={href} target="_blank" rel="noreferrer">
-        {token}
-      </a>,
-    )
-    last = m.index + token.length
-  }
-  if (last < text.length) {
-    out.push(<Fragment key={key}>{text.slice(last)}</Fragment>)
-  }
-  return out
-}
-
-function formatDate(iso: string): string {
-  try {
-    return new Date(iso).toLocaleDateString(undefined, {
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric',
-    })
-  } catch {
-    return iso
-  }
-}
-
-function formatNumber(value: number | null | undefined): string {
-  if (value == null) return '—'
-  if (value >= 1000) return value.toLocaleString()
-  return String(value)
+  // The capture group makes split() keep the links and handles at odd positions.
+  return text.split(/(https?:\/\/\S+|@\w{1,15})/g).map((part, i) =>
+    i % 2 === 1 ? (
+      <a
+        key={i}
+        href={part.startsWith('@') ? `https://x.com/${part.slice(1)}` : part}
+        target="_blank"
+        rel="noreferrer"
+      >
+        {part}
+      </a>
+    ) : (
+      part
+    ),
+  )
 }
 
 function TwitterPanel() {
-  if (twitter.posts.length === 0) {
+  const [showAll, setShowAll] = useState(false)
+  const { posts, user } = twitter
+  if (posts.length === 0) {
     return <EmptyState message="Coming soon - waiting on Twitter scraper." />
   }
   return (
-    <ul className="tw-grid">
-      {twitter.posts.map((p) => (
-        <li key={p.id} className="tw-card" data-kind={p.is_reply ? 'reply' : 'post'}>
-          <a
-            className="pin"
-            href={p.url}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={p.is_reply ? 'View reply on X' : 'View post on X'}
-          >
-            {p.is_reply ? 'REPLY' : 'POST'}
-          </a>
-          <div className="meta">
-            <span className="handle">
-              <a href={p.url} target="_blank" rel="noreferrer">
-                @{twitter.user}
-              </a>
-            </span>
-            <span className="date">{formatDate(p.created_at)}</span>
-          </div>
-          <p className="text">{linkifyTweet(p.text)}</p>
-          <div className="stats">
-            <span title="Likes">
-              <Heart size={12} /> <b>{formatNumber(p.metrics.like_count)}</b>
-            </span>
-            <span title="Replies">
-              <MessageCircle size={12} /> <b>{formatNumber(p.metrics.reply_count)}</b>
-            </span>
-            <span title="Retweets">
-              <Repeat size={12} /> <b>{formatNumber(p.metrics.retweet_count)}</b>
-            </span>
-            {p.metrics.view_count != null ? (
-              <span title="Views">
-                <Eye size={12} /> <b>{formatNumber(p.metrics.view_count)}</b>
+    <div className="block">
+      <ul className="tweets">
+        {(showAll ? posts : posts.slice(0, POSTS_SHOWN)).map((p) => (
+          <li key={p.id}>
+            <div className="tweet-meta">
+              <span>
+                <a href={p.url} target="_blank" rel="noreferrer">
+                  {p.is_reply ? 'Reply' : 'Post'}
+                </a>{' '}
+                @{user}
               </span>
-            ) : null}
-          </div>
-        </li>
-      ))}
-    </ul>
+              <span>{formatDate(p.created_at)}</span>
+            </div>
+            <p>{linkifyTweet(p.text)}</p>
+            <div className="tweet-stats">
+              <span>{plural(p.metrics.like_count, 'like')}</span>
+              <span>{plural(p.metrics.reply_count, 'reply', 'replies')}</span>
+              <span>{plural(p.metrics.retweet_count, 'repost')}</span>
+              {p.metrics.view_count != null ? (
+                <span>{plural(p.metrics.view_count, 'view')}</span>
+              ) : null}
+            </div>
+          </li>
+        ))}
+      </ul>
+      {posts.length > POSTS_SHOWN ? (
+        <button type="button" className="button" onClick={() => setShowAll(!showAll)}>
+          {showAll ? 'Show fewer posts' : `Show all ${posts.length} posts`}
+        </button>
+      ) : null}
+    </div>
   )
+}
+
+function previewUrl(post: InstagramPost): string | null {
+  const first = post.media[0]
+  const url = first?.type === 'video' ? first.thumbnail_url : first?.url
+  if (!url) return null
+  // Images are self-hosted under public/data (repo-relative path); resolve them
+  // against Vite's base path. Remote URLs (legacy/fallback) pass through.
+  return url.startsWith('http') ? url : `${import.meta.env.BASE_URL}${url}`
 }
 
 function InstagramPanel() {
@@ -105,46 +84,28 @@ function InstagramPanel() {
     return <EmptyState message="Coming soon - waiting on Instagram scraper." />
   }
   return (
-    <ul className="ig-grid">
+    <ul className="photos">
       {instagram.posts.map((p) => {
-        const first = p.media[0]
-        const rawPreview =
-          first?.type === 'image' ? first.url : first?.type === 'video' ? first.thumbnail_url : null
-        // Images are self-hosted under public/data (repo-relative path); resolve
-        // them against Vite's base path. Remote URLs (legacy/fallback) pass through.
-        const previewUrl = rawPreview
-          ? rawPreview.startsWith('http')
-            ? rawPreview
-            : `${import.meta.env.BASE_URL}${rawPreview}`
-          : null
+        const src = previewUrl(p)
+        const title = p.caption || p.location?.name || 'Instagram post'
+        const details = [
+          p.caption ? p.location?.name : null,
+          formatDate(p.taken_at),
+          plural(p.metrics.like_count, 'like'),
+          plural(p.metrics.comment_count, 'comment'),
+        ]
         return (
-          <li key={p.id} className="ig-card">
-            {p.media_type === 'carousel' && p.media.length > 1 ? (
-              <span className="badge-carousel" title={`${p.media.length} items`}>
-                {p.media.length}
-              </span>
-            ) : null}
-            {previewUrl ? (
-              <a className="frame" href={p.url} target="_blank" rel="noreferrer">
-                <img src={previewUrl} alt={p.caption || 'Instagram post'} loading="lazy" />
-                {p.location ? <span className="loc">{p.location.name}</span> : null}
-              </a>
-            ) : (
-              <a className="frame placeholder" href={p.url} target="_blank" rel="noreferrer">
-                <span>{p.media_type}</span>
-                {p.location ? <span className="loc">{p.location.name}</span> : null}
-              </a>
-            )}
-            {p.caption ? <p className="cap">{p.caption}</p> : null}
-            <div className="meta">
-              <span>
-                <Heart size={12} /> {formatNumber(p.metrics.like_count)}
-              </span>
-              <span>
-                <MessageCircle size={12} /> {formatNumber(p.metrics.comment_count)}
-              </span>
-              <span>{formatDate(p.taken_at)}</span>
-            </div>
+          <li key={p.id}>
+            <a href={p.url} target="_blank" rel="noreferrer">
+              {src ? (
+                <img src={src} alt={title} loading="lazy" />
+              ) : (
+                <span className="photo-empty">{p.media_type}</span>
+              )}
+              {p.media.length > 1 ? <span className="photo-count">1/{p.media.length}</span> : null}
+            </a>
+            <strong>{title}</strong>
+            <span className="small">{details.filter(Boolean).join(' · ')}</span>
           </li>
         )
       })}
@@ -152,217 +113,142 @@ function InstagramPanel() {
   )
 }
 
+interface BeerRowProps {
+  beer: string
+  url: string | null
+  label: string | null
+  details: (string | null)[]
+  rating: number | null
+}
+
+function BeerRow({ beer, url, label, details, rating }: BeerRowProps) {
+  return (
+    <li>
+      <Thumb src={label} fallback="🍺" />
+      <div className="row-text">
+        {url ? (
+          <a href={url} target="_blank" rel="noreferrer">
+            {beer}
+          </a>
+        ) : (
+          <strong>{beer}</strong>
+        )}
+        <span className="small">{details.filter(Boolean).join(' · ')}</span>
+      </div>
+      <span className="rating">{rating != null ? `${rating.toFixed(2)} ★` : '—'}</span>
+    </li>
+  )
+}
+
 function UntappdPanel() {
-  const lifetime = untappd.lifetime
+  const { lifetime } = untappd
   const badges = untappd.badges ?? []
   const favourites = (untappd.favourites ?? []).slice(0, 5)
   const checkins = untappd.checkins.slice(0, 8)
 
-  if (
-    !lifetime &&
-    badges.length === 0 &&
-    favourites.length === 0 &&
-    checkins.length === 0
-  ) {
+  if (!lifetime && badges.length + favourites.length + checkins.length === 0) {
     return <EmptyState message="No check-ins yet." />
   }
 
   return (
     <>
       {lifetime ? (
-        <ul className="untappd-lifetime" aria-label="Lifetime stats">
-          <li>
-            <span className="ul-label">Total check-ins</span>
-            <span className="ul-val">{lifetime.totalCheckins.toLocaleString()}</span>
-          </li>
-          <li>
-            <span className="ul-label">Unique beers</span>
-            <span className="ul-val">{lifetime.uniqueBeers.toLocaleString()}</span>
-          </li>
-          <li>
-            <span className="ul-label">Badges</span>
-            <span className="ul-val">{lifetime.totalBadges.toLocaleString()}</span>
-          </li>
-          <li>
-            <span className="ul-label">Friends</span>
-            <span className="ul-val">{lifetime.totalFriends.toLocaleString()}</span>
-          </li>
-        </ul>
+        <Scoreboard
+          scores={[
+            { label: 'Total check-ins', value: formatNumber(lifetime.totalCheckins) },
+            { label: 'Unique beers', value: formatNumber(lifetime.uniqueBeers) },
+            { label: 'Badges', value: formatNumber(lifetime.totalBadges) },
+            { label: 'Friends', value: formatNumber(lifetime.totalFriends) },
+          ]}
+        />
       ) : null}
-
+      <div className="two-up">
+        {favourites.length > 0 ? (
+          <div className="block">
+            <Subhead title="Top rated" />
+            <ol className="rows media-rows">
+              {favourites.map((f) => (
+                <BeerRow
+                  key={f.id}
+                  beer={f.beer}
+                  url={f.recentCheckinUrl}
+                  label={f.beerLabel}
+                  rating={f.rating}
+                  details={[
+                    f.brewery,
+                    f.beerStyle,
+                    f.beerAbv ? `${f.beerAbv}%` : null,
+                    `${f.count}× check-in${f.count === 1 ? '' : 's'}`,
+                  ]}
+                />
+              ))}
+            </ol>
+          </div>
+        ) : null}
+        {checkins.length > 0 ? (
+          <div className="block">
+            <Subhead title="Recent check-ins" />
+            <ul className="rows media-rows">
+              {checkins.map((c) => (
+                <BeerRow
+                  key={c.id}
+                  beer={c.beer}
+                  url={c.url}
+                  label={c.beerLabel ?? c.imageUrl}
+                  rating={c.rating}
+                  details={[c.brewery, c.venue, formatDate(c.checkedInAt)]}
+                />
+              ))}
+            </ul>
+          </div>
+        ) : null}
+      </div>
       {badges.length > 0 ? (
-        <>
-          <h3 className="bz-subhead">Recent badges</h3>
-          <ul className="badge-grid">
+        <div className="block">
+          <Subhead title="Recent badges" />
+          <ul className="badges">
             {badges.map((b) => (
-              <li key={b.id} className="badge-tile" title={b.description}>
-                {b.imageUrl ? (
-                  <img src={b.imageUrl} alt="" loading="lazy" />
-                ) : (
-                  <div
-                    aria-hidden="true"
-                    style={{
-                      width: 64,
-                      height: 64,
-                      background: 'var(--ink)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      color: 'var(--paper)',
-                      fontFamily: 'var(--f-display)',
-                      fontSize: 18,
-                    }}
-                  >
-                    ✦
-                  </div>
-                )}
-                <span className="badge-name">{b.name}</span>
-                {b.level && b.level > 1 ? <span className="badge-level">lvl {b.level}</span> : null}
-              </li>
-            ))}
-          </ul>
-        </>
-      ) : null}
-
-      {favourites.length > 0 ? (
-        <>
-          <h3 className="bz-subhead">Top rated</h3>
-          <ol className="bz-favs">
-            {favourites.map((f) => (
-              <li key={f.id} className="bz-row">
-                <span className="bz-cap" aria-hidden="true">
-                  {f.beerLabel ? (
-                    <img src={f.beerLabel} alt="" loading="lazy" />
-                  ) : (
-                    f.beer.replace(/[^A-Za-z0-9]+/g, '').slice(0, 2).toUpperCase() || '🍺'
-                  )}
+              <li key={b.id} title={b.description}>
+                <Thumb src={b.imageUrl} fallback="★" />
+                <span>
+                  {b.name}
+                  {b.level && b.level > 1 ? <span className="small"> lvl {b.level}</span> : null}
                 </span>
-                <div>
-                  <div className="bz-name">
-                    {f.recentCheckinUrl ? (
-                      <a href={f.recentCheckinUrl} target="_blank" rel="noreferrer">
-                        {f.beer}
-                      </a>
-                    ) : (
-                      f.beer
-                    )}
-                  </div>
-                  <div className="bz-meta">
-                    {f.brewery}
-                    {f.beerStyle ? ` · ${f.beerStyle}` : null}
-                    {f.beerAbv ? ` · ${f.beerAbv}%` : null}
-                    {' · '}
-                    {f.count}× check-in{f.count === 1 ? '' : 's'}
-                  </div>
-                </div>
-                <span className="bz-rating">{f.rating.toFixed(2)} ★</span>
               </li>
             ))}
-          </ol>
-        </>
-      ) : null}
-
-      {checkins.length > 0 ? (
-        <>
-          <h3 className="bz-subhead">Recent check-ins</h3>
-          <ul className="bz-list">
-            {checkins.map((c) => {
-              const thumb = c.beerLabel ?? c.imageUrl
-              const initials = c.beer
-                .replace(/[^A-Za-z0-9]+/g, '')
-                .slice(0, 2)
-                .toUpperCase()
-              return (
-                <li key={c.id} className="bz-row">
-                  <span className="bz-cap" aria-hidden="true">
-                    {thumb ? <img src={thumb} alt="" loading="lazy" /> : initials || '🍺'}
-                  </span>
-                  <div>
-                    <a className="bz-name" href={c.url} target="_blank" rel="noreferrer">
-                      {c.beer}
-                    </a>
-                    <div className="bz-meta">
-                      {c.brewery}
-                      {c.venue ? ` · ${c.venue}` : ''}
-                      {' · '}
-                      {formatDate(c.checkedInAt)}
-                    </div>
-                  </div>
-                  <span className="bz-rating">
-                    {c.rating != null ? `★ ${c.rating.toFixed(2)}` : '—'}
-                  </span>
-                </li>
-              )
-            })}
           </ul>
-        </>
+        </div>
       ) : null}
     </>
   )
 }
 
-interface TabSpec {
-  id: Tab
-  label: string
-  count: number
-}
+const TABS = [
+  { id: 'twitter', label: 'Twitter', count: twitter.posts.length, Panel: TwitterPanel },
+  { id: 'instagram', label: 'Instagram', count: instagram.posts.length, Panel: InstagramPanel },
+  { id: 'untappd', label: 'Untappd', count: untappd.checkins.length, Panel: UntappdPanel },
+] as const
 
 export function SocialSection() {
-  const [tab, setTab] = useState<Tab>('twitter')
-
-  const tabs: TabSpec[] = [
-    { id: 'twitter', label: 'Twitter', count: twitter.posts.length },
-    { id: 'instagram', label: 'Instagram', count: instagram.posts.length },
-    { id: 'untappd', label: 'Untappd', count: untappd.checkins.length },
-  ]
+  const [tab, setTab] = useState<(typeof TABS)[number]['id']>('instagram')
 
   return (
-    <section className="zn-section" id="social">
-      <SectionHeader
-        eyebrow="Side A · feed"
-        title="Social"
-        subtitle="twitter · instagram · untappd"
-      />
-
-      <div className="zn-tabs" role="tablist" aria-label="Social platform">
-        {tabs.map((t) => (
+    <section className="section">
+      <SectionHeader title="Social" subtitle="Twitter · Instagram · Untappd" />
+      <div className="chips" role="group" aria-label="Social platform">
+        {TABS.map((t) => (
           <button
             key={t.id}
             type="button"
-            role="tab"
-            aria-selected={tab === t.id}
-            className="zn-tab"
+            className="chip"
+            aria-pressed={tab === t.id}
             onClick={() => setTab(t.id)}
           >
-            {t.label}
-            <span className="count">{t.count}</span>
+            {t.label} <span>{t.count}</span>
           </button>
         ))}
       </div>
-
-      <div className="zn-folder">
-        <div
-          className="zn-panel"
-          data-active={tab === 'twitter' ? 'true' : 'false'}
-          role="tabpanel"
-        >
-          {tab === 'twitter' ? <TwitterPanel /> : null}
-        </div>
-        <div
-          className="zn-panel"
-          data-active={tab === 'instagram' ? 'true' : 'false'}
-          role="tabpanel"
-        >
-          {tab === 'instagram' ? <InstagramPanel /> : null}
-        </div>
-        <div
-          className="zn-panel"
-          data-active={tab === 'untappd' ? 'true' : 'false'}
-          role="tabpanel"
-        >
-          {tab === 'untappd' ? <UntappdPanel /> : null}
-        </div>
-      </div>
+      {TABS.map(({ id, Panel }) => (id === tab ? <Panel key={id} /> : null))}
     </section>
   )
 }

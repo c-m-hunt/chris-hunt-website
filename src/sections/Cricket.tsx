@@ -1,125 +1,125 @@
-import { cricket } from '../data/cricket'
-import { SectionHeader } from '../components/SectionHeader'
 import { EmptyState } from '../components/EmptyState'
+import { Scoreboard } from '../components/Scoreboard'
+import { SectionHeader, Subhead } from '../components/SectionHeader'
+import { cricket } from '../data/cricket'
+import { formatDecimal, formatNumber } from '../lib/format'
+import type { CricketBatting, CricketBestBowling } from '../types/cricket'
 
-function dashIfEmpty(value: number | null | undefined): string {
-  if (value == null) return '—'
-  if (value === 0) return '0'
-  return String(value)
-}
-
-function bestBowling(wickets: number, runs: number): string {
-  if (!wickets) return '—'
-  return `${wickets}-${runs}`
-}
-
-function formatAverage(value: number | null): string {
-  return value == null ? 'N/A' : value.toFixed(2)
-}
+const bestBowling = (b: CricketBestBowling) => (b.wickets ? `${b.wickets}-${b.runs}` : '—')
+const highScore = (b: CricketBatting) => `${b.highScore}${b.highScoreNotOut ? '*' : ''}`
 
 export function CricketSection() {
   const { career, seasons, club, playerName, playerId } = cricket
-  const hasSeasons = seasons.length > 0
-  const debutSeason = seasons.length > 0 ? seasons[seasons.length - 1].year : null
+  const { batting, bowling } = career
+  const debut = seasons[seasons.length - 1]?.year ?? '—'
 
   return (
-    <section className="zn-section bg-yellow has-bg" id="cricket">
+    <section className="section">
       <SectionHeader
-        eyebrow="Side E · whites"
         title="Cricket"
         subtitle={`${playerName} · player #${playerId} · ${club.name}`}
         generatedAt={cricket.generatedAt}
       />
 
-      <ul className="cr-stamps">
-        <li className="cr-stamp">
-          <div className="cr-stamp-label">Best bowling</div>
-          <div className="cr-stamp-val">
-            {bestBowling(career.bowling.bestBowling.wickets, career.bowling.bestBowling.runs)}
-          </div>
-          <div className="cr-stamp-sub">
-            {dashIfEmpty(career.bowling.overs)} ov · {dashIfEmpty(career.bowling.maidens)} mdns
-          </div>
-        </li>
-        <li className="cr-stamp">
-          <div className="cr-stamp-label">Wickets</div>
-          <div className="cr-stamp-val">{dashIfEmpty(career.bowling.wickets)}</div>
-          <div className="cr-stamp-sub">
-            avg {career.bowling.average ? career.bowling.average.toFixed(2) : '—'} · econ{' '}
-            {career.bowling.economy ? career.bowling.economy.toFixed(2) : '—'}
-          </div>
-        </li>
-        <li className="cr-stamp">
-          <div className="cr-stamp-label">Bat HS</div>
-          <div className="cr-stamp-val">
-            {dashIfEmpty(career.batting.highScore)}
-            {career.batting.highScoreNotOut ? '*' : ''}
-          </div>
-          <div className="cr-stamp-sub">
-            SR {career.batting.strikeRate ? career.batting.strikeRate.toFixed(2) : '—'}
-          </div>
-        </li>
-        <li className="cr-stamp">
-          <div className="cr-stamp-label">Matches</div>
-          <div className="cr-stamp-val">{dashIfEmpty(career.batting.matches)}</div>
-          <div className="cr-stamp-sub">debut: {debutSeason ?? '—'}</div>
-        </li>
-      </ul>
+      <Scoreboard
+        scores={[
+          {
+            label: 'Best bowling',
+            value: bestBowling(bowling.bestBowling),
+            note: `${bowling.overs} ov · ${bowling.maidens} mdns`,
+          },
+          {
+            label: 'Wickets',
+            value: formatNumber(bowling.wickets),
+            note: `avg ${formatDecimal(bowling.average)} · econ ${formatDecimal(bowling.economy)}`,
+          },
+          {
+            label: 'Bat HS',
+            value: highScore(batting),
+            note: `avg ${formatDecimal(batting.average)}`,
+          },
+          { label: 'Matches', value: formatNumber(batting.matches), note: `debut: ${debut}` },
+        ]}
+      />
 
-      {!hasSeasons ? (
+      {seasons.length === 0 ? (
         <EmptyState message="No season data yet." />
       ) : (
-        <div className="cr-table-wrap">
-          <div className="cr-table-title">
-            <span>By season</span>
-            <small>play-cricket.com</small>
-          </div>
-          <table className="cr-table">
-            <thead>
-              <tr>
-                <th rowSpan={2}>Season</th>
-                <th rowSpan={2}>Mat</th>
-                <th colSpan={5}>Bowling</th>
-                <th colSpan={6}>Batting</th>
-              </tr>
-              <tr>
-                <th className="col-divider">Overs</th>
-                <th>Wkts</th>
-                <th>Avg</th>
-                <th>Econ</th>
-                <th>Best</th>
-                <th className="col-divider">Inn</th>
-                <th>NO</th>
-                <th>Runs</th>
-                <th>HS</th>
-                <th>Avg</th>
-                <th>50s</th>
-              </tr>
-            </thead>
-            <tbody>
+        <>
+          <div className="block">
+            <Subhead title="Wickets" note="one ball for each wicket" />
+            <ul className="wickets">
               {seasons.map((s) => (
-                <tr key={s.year}>
-                  <td>{s.year}</td>
-                  <td>{s.batting.matches}</td>
-                  <td className="col-divider">{s.bowling.overs}</td>
-                  <td>{s.bowling.wickets}</td>
-                  <td>{formatAverage(s.bowling.average)}</td>
-                  <td>{s.bowling.economy.toFixed(2)}</td>
-                  <td>{bestBowling(s.bowling.bestBowling.wickets, s.bowling.bestBowling.runs)}</td>
-                  <td className="col-divider">{s.batting.innings}</td>
-                  <td>{s.batting.notOuts}</td>
-                  <td>{s.batting.runs}</td>
-                  <td>
-                    {s.batting.highScore}
-                    {s.batting.highScoreNotOut ? '*' : ''}
-                  </td>
-                  <td>{formatAverage(s.batting.average)}</td>
-                  <td>{s.batting.fifties}</td>
-                </tr>
+                <li key={s.year}>
+                  <strong>{s.year}</strong>
+                  <span className="wicket-balls" aria-hidden="true">
+                    {Array.from({ length: s.bowling.wickets }, (_, i) => (
+                      <span key={i} />
+                    ))}
+                  </span>
+                  <span className="wicket-count">{s.bowling.wickets}</span>
+                </li>
               ))}
-            </tbody>
-          </table>
-        </div>
+            </ul>
+          </div>
+
+          <div className="block">
+            <Subhead title="By season" note="play-cricket.com" />
+            <div className="scroll-x table-wrap">
+              <table>
+                <thead>
+                  <tr className="groups">
+                    <td colSpan={2} />
+                    <th className="divider" colSpan={5} scope="colgroup">
+                      Bowling
+                    </th>
+                    <th className="divider" colSpan={6} scope="colgroup">
+                      Batting
+                    </th>
+                  </tr>
+                  <tr>
+                    <th scope="col">Season</th>
+                    <th scope="col">Mat</th>
+                    <th scope="col" className="divider">
+                      Overs
+                    </th>
+                    <th scope="col">Wkts</th>
+                    <th scope="col">Avg</th>
+                    <th scope="col">Econ</th>
+                    <th scope="col">Best</th>
+                    <th scope="col" className="divider">
+                      Inn
+                    </th>
+                    <th scope="col">NO</th>
+                    <th scope="col">Runs</th>
+                    <th scope="col">HS</th>
+                    <th scope="col">Avg</th>
+                    <th scope="col">50s</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {seasons.map((s) => (
+                    <tr key={s.year}>
+                      <th scope="row">{s.year}</th>
+                      <td>{s.batting.matches}</td>
+                      <td className="divider">{s.bowling.overs}</td>
+                      <td className="wkts">{s.bowling.wickets}</td>
+                      <td>{formatDecimal(s.bowling.average, 'N/A')}</td>
+                      <td>{formatDecimal(s.bowling.economy)}</td>
+                      <td>{bestBowling(s.bowling.bestBowling)}</td>
+                      <td className="divider">{s.batting.innings}</td>
+                      <td>{s.batting.notOuts}</td>
+                      <td>{s.batting.runs}</td>
+                      <td>{highScore(s.batting)}</td>
+                      <td>{formatDecimal(s.batting.average, 'N/A')}</td>
+                      <td>{s.batting.fifties}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </>
       )}
     </section>
   )

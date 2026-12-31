@@ -1,138 +1,96 @@
-import { Music } from 'lucide-react'
-import { useMemo, useState } from 'react'
-import { setlist } from '../data/setlist'
-import { SectionHeader } from '../components/SectionHeader'
+import { useState } from 'react'
 import { EmptyState } from '../components/EmptyState'
+import { SectionHeader } from '../components/SectionHeader'
+import { Thumb } from '../components/Thumb'
+import { artistImage, setlist } from '../data/setlist'
+import { formatDate } from '../lib/format'
+import type { SetlistGig } from '../types/setlist'
 
-const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC']
+const GIGS_SHOWN = 16
 
-const ALL = 'ALL' as const
-type YearFilter = number | typeof ALL
+const { gigs } = setlist
 
-function defaultYear(years: number[]): YearFilter {
-  if (years.length === 0) return ALL
-  const currentYear = new Date().getFullYear()
-  return years.includes(currentYear) ? currentYear : years[0]
-}
+// Dates are 'YYYY-MM-DD', newest first.
+const yearOf = (gig: SetlistGig) => gig.date.slice(0, 4)
 
-function formatGigDate(iso: string): string {
-  // dates are 'YYYY-MM-DD' — parse manually to avoid TZ shifts
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso)
-  if (!m) return iso
-  const month = MONTHS[Number(m[2]) - 1] ?? '???'
-  return `${Number(m[3])} ${month}`
-}
+const YEAR_COUNTS = new Map<string, number>()
+for (const gig of gigs) YEAR_COUNTS.set(yearOf(gig), (YEAR_COUNTS.get(yearOf(gig)) ?? 0) + 1)
+const YEARS = [...YEAR_COUNTS.keys()].sort().reverse()
 
-function getYear(iso: string): number {
-  const m = /^(\d{4})-/.exec(iso)
-  return m ? Number(m[1]) : 0
+function Ticket({ gig }: { gig: SetlistGig }) {
+  return (
+    <li className="ticket">
+      <div className="ticket-stub">
+        <strong>{formatDate(`${gig.date}T12:00:00Z`, { day: 'numeric', month: 'short' })}</strong>
+        <span>{yearOf(gig)}</span>
+      </div>
+      <div className="ticket-body">
+        <a href={gig.setlistUrl} target="_blank" rel="noreferrer">
+          {gig.artist}
+        </a>
+        <span>{[gig.venue, gig.city].filter(Boolean).join(' · ')}</span>
+        {gig.tour ? <span className="ticket-tour">{gig.tour}</span> : null}
+      </div>
+      <Thumb src={artistImage(gig)} className="ticket-art" />
+    </li>
+  )
 }
 
 export function SetlistSection() {
-  const { years, yearCounts, sortedYears } = useMemo(() => {
-    const counts = new Map<number, number>()
-    for (const g of setlist.gigs) {
-      const y = getYear(g.date)
-      counts.set(y, (counts.get(y) ?? 0) + 1)
-    }
-    const sorted = Array.from(counts.keys()).sort((a, b) => b - a)
-    return { years: sorted, yearCounts: counts, sortedYears: sorted }
-  }, [])
+  const [year, setYear] = useState<string | null>(null)
+  const [showAll, setShowAll] = useState(false)
 
-  const [filter, setFilter] = useState<YearFilter>(() => defaultYear(sortedYears))
+  const matching = year ? gigs.filter((g) => yearOf(g) === year) : gigs
+  const visible = showAll ? matching : matching.slice(0, GIGS_SHOWN)
+  const span = YEARS.length > 0 ? `, ${YEARS[YEARS.length - 1]} to ${YEARS[0]}` : ''
 
-  const visibleGigs = useMemo(() => {
-    if (filter === ALL) return setlist.gigs
-    return setlist.gigs.filter((g) => getYear(g.date) === filter)
-  }, [filter])
-
-  const minYear = sortedYears[sortedYears.length - 1]
-  const maxYear = sortedYears[0]
-  const hasGigs = setlist.gigs.length > 0
-  const fallbackMessage = setlist._meta?.message ?? 'Coming soon - waiting on API key'
+  const pickYear = (next: string | null) => {
+    setYear(next)
+    setShowAll(false)
+  }
 
   return (
-    <section className="zn-section bg-ink has-bg" id="setlist">
-      <span className="ripped-tape" aria-hidden="true">
-        Gig Scrapbook
-      </span>
+    <section className="section">
       <SectionHeader
-        eyebrow="Side D · live"
         title="Gigs"
-        subtitle={`setlist.fm · @${setlist.username}`}
+        subtitle={`setlist.fm · @${setlist.username} · ${setlist.totalAttended} attended${span}`}
         generatedAt={setlist.generatedAt}
       />
-
-      {!hasGigs ? (
-        <EmptyState message={fallbackMessage} />
+      {gigs.length === 0 ? (
+        <EmptyState message={setlist._meta?.message ?? 'Coming soon - waiting on API key'} />
       ) : (
         <>
-          <div className="gig-controls">
-            <div className="gig-counter">
-              <b>{setlist.totalAttended}</b> ATTENDED
-              {minYear && maxYear ? ` · ${minYear}→${maxYear}` : null}
-            </div>
-            <div className="gig-years" role="group" aria-label="Filter gigs by year">
+          <div className="chips" role="group" aria-label="Filter gigs by year">
+            <button
+              type="button"
+              className="chip"
+              aria-pressed={year === null}
+              onClick={() => pickYear(null)}
+            >
+              All <span>{gigs.length}</span>
+            </button>
+            {YEARS.map((y) => (
               <button
+                key={y}
                 type="button"
-                className="gig-year-btn"
-                aria-pressed={filter === ALL}
-                onClick={() => setFilter(ALL)}
+                className="chip"
+                aria-pressed={year === y}
+                onClick={() => pickYear(y)}
               >
-                All<span className="ct">{setlist.gigs.length}</span>
+                {y} <span>{YEAR_COUNTS.get(y)}</span>
               </button>
-              {years.map((y) => (
-                <button
-                  key={y}
-                  type="button"
-                  className="gig-year-btn"
-                  aria-pressed={filter === y}
-                  onClick={() => setFilter(y)}
-                >
-                  {y}
-                  <span className="ct">{yearCounts.get(y) ?? 0}</span>
-                </button>
-              ))}
-            </div>
+            ))}
           </div>
-
-          {visibleGigs.length === 0 ? (
-            <EmptyState message="No gigs in that year." />
-          ) : (
-            <ul className="gig-list">
-              {visibleGigs.map((g) => {
-                const stamp = g.tour ?? g.city ?? null
-                return (
-                  <li key={g.id} className="gig-row">
-                    {g.artistImageUrl ? (
-                      <img
-                        className="gig-thumb"
-                        src={g.artistImageUrl}
-                        alt=""
-                        loading="lazy"
-                      />
-                    ) : (
-                      <span className="gig-thumb gig-thumb-fallback" aria-hidden="true">
-                        <Music size={18} />
-                      </span>
-                    )}
-                    <div className="date">{formatGigDate(g.date)}</div>
-                    <div>
-                      <div className="artist">
-                        <a href={g.setlistUrl} target="_blank" rel="noreferrer">
-                          {g.artist}
-                        </a>
-                      </div>
-                      <div className="venue">
-                        {g.venue} · {g.city}
-                      </div>
-                    </div>
-                    {stamp ? <span className="stamp">{stamp}</span> : null}
-                  </li>
-                )
-              })}
-            </ul>
-          )}
+          <ul className="tickets">
+            {visible.map((gig) => (
+              <Ticket key={gig.id} gig={gig} />
+            ))}
+          </ul>
+          {matching.length > GIGS_SHOWN ? (
+            <button type="button" className="button" onClick={() => setShowAll(!showAll)}>
+              {showAll ? 'Show fewer gigs' : `Show all ${matching.length} gigs`}
+            </button>
+          ) : null}
         </>
       )}
     </section>
