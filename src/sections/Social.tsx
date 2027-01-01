@@ -43,7 +43,7 @@ function TwitterPanel() {
             <div className="tweet-meta">
               <span>
                 <a href={p.url} target="_blank" rel="noreferrer">
-                  {p.is_reply ? 'Reply' : 'Post'}
+                  {p.is_retweet ? 'Repost' : p.is_reply ? 'Reply' : 'Post'}
                 </a>{' '}
                 @{user}
               </span>
