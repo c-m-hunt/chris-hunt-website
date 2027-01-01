@@ -1,36 +1,35 @@
+import { formatDate } from '../lib/format'
+import { Stumps } from './Stumps'
+
 interface SectionHeaderProps {
-  eyebrow: string
   title: string
   subtitle?: string
   generatedAt?: string
-  withStamp?: boolean
 }
 
-function formatDate(iso: string): string {
-  try {
-    return new Date(iso).toLocaleDateString(undefined, {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-    })
-  } catch {
-    return iso
-  }
-}
-
-export function SectionHeader({
-  eyebrow,
-  title,
-  subtitle,
-  generatedAt,
-  withStamp = true,
-}: SectionHeaderProps) {
+export function SectionHeader({ title, subtitle, generatedAt }: SectionHeaderProps) {
   return (
-    <header>
-      <span className="zn-eyebrow">{eyebrow}</span>
-      <h2 className={`zn-title${withStamp ? ' with-stamp' : ''}`}>{title}</h2>
-      {subtitle ? <p className="zn-subtitle">{subtitle}</p> : null}
-      {generatedAt ? <p className="section-meta">updated {formatDate(generatedAt)}</p> : null}
+    <header className="section-head">
+      <div>
+        <h2>{title}</h2>
+        {subtitle ? <p>{subtitle}</p> : null}
+        {generatedAt ? <p className="section-updated">Updated {formatDate(generatedAt)}</p> : null}
+      </div>
+      <Stumps />
     </header>
+  )
+}
+
+interface SubheadProps {
+  title: string
+  note?: string
+}
+
+export function Subhead({ title, note }: SubheadProps) {
+  return (
+    <div className="subhead">
+      <h3>{title}</h3>
+      {note ? <span>{note}</span> : null}
+    </div>
   )
 }

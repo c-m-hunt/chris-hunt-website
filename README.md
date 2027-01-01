@@ -124,7 +124,7 @@ Guest auth is blocked by X. Generate a cookie-backed `API_KEY` once:
 3. Build the string `kdt=<kdt>;twid=<twid>;ct0=<ct0>;auth_token=<auth_token>;`
 4. `echo -n '<that string>' | base64` → that's your `TWITTER_API_KEY`. Paste into `.env`.
 
-Lasts as long as you stay logged in to X (months in practice). Logging out invalidates it. rettiwt-api itself breaks ~quarterly when X rotates internal endpoints — pin the version tight (`^7.0.3` currently).
+Lasts as long as you stay logged in to X (months in practice). Logging out invalidates it. rettiwt-api itself breaks ~quarterly when X rotates internal endpoints — pin the version tight (`^7.2.1` currently).
 
 **Instagram session:**
 
