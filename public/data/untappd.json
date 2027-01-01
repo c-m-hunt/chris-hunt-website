@@ -1,8 +1,47 @@
 {
-  "generatedAt": "2026-12-31T04:14:09.763Z",
+  "generatedAt": "2027-01-01T04:13:43.906Z",
   "username": "cmhunt",
   "profileUrl": "https://untappd.com/user/cmhunt",
   "checkins": [
+    {
+      "id": "1626080981",
+      "url": "https://untappd.com/user/cmhunt/checkin/1626080981",
+      "checkedInAt": "2026-12-31T18:38:30.000Z",
+      "beer": "Parade",
+      "brewery": "Beak",
+      "venue": null,
+      "rating": 3.25,
+      "comment": "",
+      "imageUrl": "https://images.untp.beer/crop?width=1280&height=1280&stripmeta=true&url=https://untappd.s3.amazonaws.com/photos/2026_12_31/74030090534bd27c61ab28c3ef8d94f9_c_1626080981_raw.jpg",
+      "beerLabel": "https://assets.untappd.com/site/beer_logos/beer-3820116_1a30e_sm.jpeg",
+      "breweryLabel": "https://assets.untappd.com/site/brewery_logos/brewery-167433_16e34.jpeg"
+    },
+    {
+      "id": "1626028316",
+      "url": "https://untappd.com/user/cmhunt/checkin/1626028316",
+      "checkedInAt": "2026-12-31T17:05:45.000Z",
+      "beer": "Yulelaw",
+      "brewery": "Anspach & Hobday",
+      "venue": "Untappd at Home",
+      "rating": 3.25,
+      "comment": "",
+      "imageUrl": "https://images.untp.beer/crop?width=1280&height=1280&stripmeta=true&url=https://untappd.s3.amazonaws.com/photos/2026_12_31/d220feb431750551b8511ad70c4adc7b_c_1626028316_raw.jpg",
+      "beerLabel": "https://assets.untappd.com/site/beer_logos/beer-6457020_abcac_sm.jpeg",
+      "breweryLabel": "https://assets.untappd.com/site/brewery_logos/brewery-56290_e1a4c.jpeg"
+    },
+    {
+      "id": "1626006490",
+      "url": "https://untappd.com/user/cmhunt/checkin/1626006490",
+      "checkedInAt": "2026-12-31T16:16:28.000Z",
+      "beer": "Orbital Impact: Site 1",
+      "brewery": "Left Handed Giant",
+      "venue": "Untappd at Home",
+      "rating": 3.5,
+      "comment": "",
+      "imageUrl": "https://images.untp.beer/crop?width=1280&height=1280&stripmeta=true&url=https://untappd.s3.amazonaws.com/photos/2026_12_31/9437b680984bcc05f31d03bdb982abc9_c_1626006490_raw.jpg",
+      "beerLabel": "https://assets.untappd.com/site/beer_logos/beer-7681979_594b9_sm.jpeg",
+      "breweryLabel": "https://assets.untappd.com/site/brewery_logos/brewery-189129_12723.jpeg"
+    },
     {
       "id": "1622135988",
       "url": "https://untappd.com/user/cmhunt/checkin/1622135988",
@@ -613,50 +652,11 @@
       "imageUrl": null,
       "beerLabel": "https://assets.untappd.com/site/beer_logos/beer-1436758_5388c_sm.jpeg",
       "breweryLabel": "https://assets.untappd.com/site/brewery_logos/brewery-72564_52216.jpeg"
-    },
-    {
-      "id": "1545718134",
-      "url": "https://untappd.com/user/cmhunt/checkin/1545718134",
-      "checkedInAt": "2026-01-25T16:47:51.000Z",
-      "beer": "Hazy Machine",
-      "brewery": "Epic Brewing Company",
-      "venue": "Duke of Wellington",
-      "rating": 3,
-      "comment": "",
-      "imageUrl": null,
-      "beerLabel": "https://assets.untappd.com/site/beer_logos/beer-4332006_0eeaf_sm.jpeg",
-      "breweryLabel": "https://assets.untappd.com/site/brewery_logos/brewery-EpicBrewingCompany_506.jpeg"
-    },
-    {
-      "id": "1543988802",
-      "url": "https://untappd.com/user/cmhunt/checkin/1543988802",
-      "checkedInAt": "2026-01-17T16:12:15.000Z",
-      "beer": "Kopparberg Spiced Apple",
-      "brewery": "Kopparbergs Bryggeri",
-      "venue": "Untappd at Home",
-      "rating": 4,
-      "comment": "",
-      "imageUrl": null,
-      "beerLabel": "https://assets.untappd.com/site/beer_logos/beer-500125_505b9_sm.jpeg",
-      "breweryLabel": "https://assets.untappd.com/site/brewery_logos/brewery-KopparbergsBryggeri_6350.jpeg"
-    },
-    {
-      "id": "1542639767",
-      "url": "https://untappd.com/user/cmhunt/checkin/1542639767",
-      "checkedInAt": "2026-01-10T13:03:16.000Z",
-      "beer": "Hazy Jane Guava",
-      "brewery": "BrewDog",
-      "venue": "BrewDog Bath",
-      "rating": 3.5,
-      "comment": "",
-      "imageUrl": null,
-      "beerLabel": "https://assets.untappd.com/site/beer_logos/beer-4369391_f21c2_sm.jpeg",
-      "breweryLabel": "https://assets.untappd.com/site/brewery_logos/brewery-241_baeae.jpeg"
     }
   ],
   "stats": {
     "count": 50,
-    "averageRating": 3.24,
+    "averageRating": 3.23,
     "topBreweries": [
       {
         "name": "Camden Town Brewery",
@@ -681,9 +681,9 @@
     ]
   },
   "lifetime": {
-    "totalCheckins": 593,
-    "uniqueBeers": 433,
-    "totalBadges": 625,
+    "totalCheckins": 596,
+    "uniqueBeers": 436,
+    "totalBadges": 631,
     "totalFriends": 10,
     "daysSinceFirstCheckin": null,
     "firstCheckinAt": null
@@ -770,12 +770,12 @@
       "level": null
     },
     {
-      "id": "1385131666",
-      "name": "For the Can",
-      "description": "Canning is all the rage and it's not hard to see why - travels well, more environmentally friendly, and no need to carry your bottle opener. That's 5 checkins with the serving style of Can. Try 5 more for Level 2!",
+      "id": "1448252615",
+      "name": "For the Can (Level 2)",
+      "description": "Canning is all the rage and it's not hard to see why - travels well, more environmentally friendly, and no need to carry your bottle opener. That's 10 checkins with the serving style of Can. Try 5 more for Level 3!",
       "imageUrl": "https://assets.untappd.com/badges/bdg_GloryCan_lg.jpg",
       "earnedAt": "2026-04-18T08:57:37.000Z",
-      "level": 1
+      "level": 2
     },
     {
       "id": "1374455720",
