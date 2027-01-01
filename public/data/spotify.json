@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-06T04:17:49.344Z",
+  "generatedAt": "2027-01-01T17:13:43.460Z",
   "nowPlaying": {
     "isPlaying": false,
     "progressMs": 0,
@@ -16,16 +16,6 @@
       ]
     },
     {
-      "id": "5Rsu72e1qrjIUtxH6Zmy9K",
-      "name": "Gene",
-      "url": "https://open.spotify.com/artist/5Rsu72e1qrjIUtxH6Zmy9K",
-      "imageUrl": "https://i.scdn.co/image/ab67616100005174bce5e2ea48f7f198c507b73e",
-      "genres": [
-        "britpop",
-        "madchester"
-      ]
-    },
-    {
       "id": "5fScAXreYFnuqwOgBsJgSd",
       "name": "The Charlatans",
       "url": "https://open.spotify.com/artist/5fScAXreYFnuqwOgBsJgSd",
@@ -36,11 +26,52 @@
       ]
     },
     {
-      "id": "6NnBBumbcMYsaPTHFhPtXD",
-      "name": "VOILÀ",
-      "url": "https://open.spotify.com/artist/6NnBBumbcMYsaPTHFhPtXD",
-      "imageUrl": "https://i.scdn.co/image/ab6761610000517406964cf923704541b6222601",
-      "genres": []
+      "id": "2evydP72Z45DouM4uMGsIE",
+      "name": "Ash",
+      "url": "https://open.spotify.com/artist/2evydP72Z45DouM4uMGsIE",
+      "imageUrl": "https://i.scdn.co/image/ab67616100005174577c729a912f526a628eddb4",
+      "genres": [
+        "britpop",
+        "madchester",
+        "power pop"
+      ]
+    },
+    {
+      "id": "14Gi3Uph96lpNB3utkoVAD",
+      "name": "Hard-Fi",
+      "url": "https://open.spotify.com/artist/14Gi3Uph96lpNB3utkoVAD",
+      "imageUrl": "https://i.scdn.co/image/ab67616100005174d3f44c8bfa80307350951438",
+      "genres": [
+        "britpop"
+      ]
+    },
+    {
+      "id": "3Rsr4Z96O6U3lToOiV3zBh",
+      "name": "Jamie T",
+      "url": "https://open.spotify.com/artist/3Rsr4Z96O6U3lToOiV3zBh",
+      "imageUrl": "https://i.scdn.co/image/ab676161000051749dd0a434192f8c5d0927e580",
+      "genres": [
+        "indie"
+      ]
+    },
+    {
+      "id": "5Rsu72e1qrjIUtxH6Zmy9K",
+      "name": "Gene",
+      "url": "https://open.spotify.com/artist/5Rsu72e1qrjIUtxH6Zmy9K",
+      "imageUrl": "https://i.scdn.co/image/ab67616100005174bce5e2ea48f7f198c507b73e",
+      "genres": [
+        "britpop",
+        "madchester"
+      ]
+    },
+    {
+      "id": "5vIOGcdmx1eIkq3ZtuS12U",
+      "name": "Ocean Colour Scene",
+      "url": "https://open.spotify.com/artist/5vIOGcdmx1eIkq3ZtuS12U",
+      "imageUrl": "https://i.scdn.co/image/ab67616100005174f14b4d7a984c82aa2dd401be",
+      "genres": [
+        "britpop"
+      ]
     },
     {
       "id": "3SXwqSqAoBz9WCI9PDQzY6",
@@ -68,36 +99,6 @@
       "genres": [
         "edm"
       ]
-    },
-    {
-      "id": "14Gi3Uph96lpNB3utkoVAD",
-      "name": "Hard-Fi",
-      "url": "https://open.spotify.com/artist/14Gi3Uph96lpNB3utkoVAD",
-      "imageUrl": "https://i.scdn.co/image/ab67616100005174d3f44c8bfa80307350951438",
-      "genres": [
-        "britpop"
-      ]
-    },
-    {
-      "id": "3iejrAcqxYoVgyxp6zkWgs",
-      "name": "Shed Seven",
-      "url": "https://open.spotify.com/artist/3iejrAcqxYoVgyxp6zkWgs",
-      "imageUrl": "https://i.scdn.co/image/ab676161000051748fc5bb2eea832ef6bfd8cbf4",
-      "genres": [
-        "britpop",
-        "madchester"
-      ]
-    },
-    {
-      "id": "2evydP72Z45DouM4uMGsIE",
-      "name": "Ash",
-      "url": "https://open.spotify.com/artist/2evydP72Z45DouM4uMGsIE",
-      "imageUrl": "https://i.scdn.co/image/ab67616100005174577c729a912f526a628eddb4",
-      "genres": [
-        "britpop",
-        "madchester",
-        "power pop"
-      ]
     }
   ],
   "topTracks": [
@@ -121,41 +122,41 @@
       }
     },
     {
-      "id": "63Tl9k1sH8tznn3bqoMuyF",
-      "name": "Waka Waka (This Time for Africa) - K-Mix",
-      "url": "https://open.spotify.com/track/63Tl9k1sH8tznn3bqoMuyF",
-      "durationMs": 183946,
+      "id": "5xFcjSK4B5YVopIe4vkwVj",
+      "name": "Goldfinger - 2022 Remaster",
+      "url": "https://open.spotify.com/track/5xFcjSK4B5YVopIe4vkwVj",
+      "durationMs": 271333,
       "previewUrl": null,
       "artists": [
         {
-          "name": "Shakira",
-          "url": "https://open.spotify.com/artist/0EmeFodog0BfCgMzAIvKQp"
+          "name": "Ash",
+          "url": "https://open.spotify.com/artist/2evydP72Z45DouM4uMGsIE"
         }
       ],
       "album": {
-        "name": "Sale el Sol",
-        "url": "https://open.spotify.com/album/3gR578qnw47M30LVBTjrlW",
-        "imageUrl": "https://i.scdn.co/image/ab67616d00001e024214ddc9e33e76de6a8ee888",
-        "releaseDate": "2010-10-19"
+        "name": "1977 (2022 Remaster)",
+        "url": "https://open.spotify.com/album/6Zj0LtkX3xTnaNwO1Bia3Z",
+        "imageUrl": "https://i.scdn.co/image/ab67616d00001e0273dfac26f98baf1715239dc7",
+        "releaseDate": "1996-04-29"
       }
     },
     {
-      "id": "4h4AEqy0iBbjdlbtWvIx5O",
-      "name": "Get Get Down",
-      "url": "https://open.spotify.com/track/4h4AEqy0iBbjdlbtWvIx5O",
-      "durationMs": 367786,
+      "id": "6ZNdRkonqExq4Ugw8lyVkK",
+      "name": "Lose Control - 2022 Remaster",
+      "url": "https://open.spotify.com/track/6ZNdRkonqExq4Ugw8lyVkK",
+      "durationMs": 213333,
       "previewUrl": null,
       "artists": [
         {
-          "name": "Paul Johnson",
-          "url": "https://open.spotify.com/artist/4BqZuFqHJ8CLn3ig0f1m0G"
+          "name": "Ash",
+          "url": "https://open.spotify.com/artist/2evydP72Z45DouM4uMGsIE"
         }
       ],
       "album": {
-        "name": "Get Get Down",
-        "url": "https://open.spotify.com/album/1ND1coyFl0AIA9D5OujGgg",
-        "imageUrl": "https://i.scdn.co/image/ab67616d00001e02d12e8bbbfcb640f0321c9b6b",
-        "releaseDate": "1999"
+        "name": "1977 (2022 Remaster)",
+        "url": "https://open.spotify.com/album/6Zj0LtkX3xTnaNwO1Bia3Z",
+        "imageUrl": "https://i.scdn.co/image/ab67616d00001e0273dfac26f98baf1715239dc7",
+        "releaseDate": "1996-04-29"
       }
     },
     {
@@ -197,6 +198,25 @@
       }
     },
     {
+      "id": "3IPLwU2d6nETANRwM5OoLb",
+      "name": "Waist 36 Leg 32",
+      "url": "https://open.spotify.com/track/3IPLwU2d6nETANRwM5OoLb",
+      "durationMs": 230328,
+      "previewUrl": null,
+      "artists": [
+        {
+          "name": "Jamie T",
+          "url": "https://open.spotify.com/artist/3Rsr4Z96O6U3lToOiV3zBh"
+        }
+      ],
+      "album": {
+        "name": "Ghosts (100 Days of Morning)",
+        "url": "https://open.spotify.com/album/3F9ZnOWuIZZpf3oV1SvRTy",
+        "imageUrl": "https://i.scdn.co/image/ab67616d00001e02cf3960b540fd28fe3ff1bd84",
+        "releaseDate": "2026-10-09"
+      }
+    },
+    {
       "id": "2kFaKj8YhEwf2hLGAnKYwy",
       "name": "Don't Mug Yourself",
       "url": "https://open.spotify.com/track/2kFaKj8YhEwf2hLGAnKYwy",
@@ -216,22 +236,26 @@
       }
     },
     {
-      "id": "1SXfmiR8dii7Tbe4n4IwKh",
-      "name": "We Could Be Kings",
-      "url": "https://open.spotify.com/track/1SXfmiR8dii7Tbe4n4IwKh",
-      "durationMs": 315333,
+      "id": "7mDKRYiqejoHzP7dQGxLys",
+      "name": "212",
+      "url": "https://open.spotify.com/track/7mDKRYiqejoHzP7dQGxLys",
+      "durationMs": 204956,
       "previewUrl": null,
       "artists": [
         {
-          "name": "Gene",
-          "url": "https://open.spotify.com/artist/5Rsu72e1qrjIUtxH6Zmy9K"
+          "name": "Azealia Banks",
+          "url": "https://open.spotify.com/artist/7gRhy3MIPHQo5CXYfWaw9I"
+        },
+        {
+          "name": "Lazy Jay",
+          "url": "https://open.spotify.com/artist/4vUAD0POkGvO6J9c9hv6qR"
         }
       ],
       "album": {
-        "name": "Drawn To The Deep End",
-        "url": "https://open.spotify.com/album/1e6GewtfIvsmnaObS2c2PY",
-        "imageUrl": "https://i.scdn.co/image/ab67616d00001e021e5b608bd511b27a066897e2",
-        "releaseDate": "1997-01-01"
+        "name": "Broke with Expensive Taste",
+        "url": "https://open.spotify.com/album/6hORzuqVAquk6Szm1NRoRt",
+        "imageUrl": "https://i.scdn.co/image/ab67616d00001e02085259544559298a0c6d2df9",
+        "releaseDate": "2014-11-07"
       }
     },
     {
@@ -269,25 +293,6 @@
         "name": "Tellin' Stories",
         "url": "https://open.spotify.com/album/2JcSP59a6uz4xrtfF5ysgv",
         "imageUrl": "https://i.scdn.co/image/ab67616d00001e02a1503322ec2345b5721557ec",
-        "releaseDate": "1997-04-21"
-      }
-    },
-    {
-      "id": "5oPwLyvl5yLdlTsr4gT2at",
-      "name": "One To Another",
-      "url": "https://open.spotify.com/track/5oPwLyvl5yLdlTsr4gT2at",
-      "durationMs": 269773,
-      "previewUrl": null,
-      "artists": [
-        {
-          "name": "The Charlatans",
-          "url": "https://open.spotify.com/artist/5fScAXreYFnuqwOgBsJgSd"
-        }
-      ],
-      "album": {
-        "name": "Tellin' Stories",
-        "url": "https://open.spotify.com/album/4jbrFMWVw1l8w0UlNFj7om",
-        "imageUrl": "https://i.scdn.co/image/ab67616d00001e0299685e085757a645421baf2a",
         "releaseDate": "1997-04-21"
       }
     }
