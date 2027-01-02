@@ -55,12 +55,12 @@ jobs:
           # Required so we can push the refresh commit back via the actions token.
           persist-credentials: true
 
-      - name: Setup Node 20
+      - name: Setup Node 24
         uses: actions/setup-node@v4
         with:
-          # 20 = current LTS. `rettiwt-core` (twitter collector dep) breaks on
-          # very old Node and on bleeding-edge majors (25+). Stay on LTS.
-          node-version: '20'
+          # 24 = current LTS. `rettiwt-api` 7.2+ (twitter collector dep) needs
+          # Node 22.21+ or 24.
+          node-version: '24'
           cache: 'npm'
 
       - name: Setup Python 3.12
