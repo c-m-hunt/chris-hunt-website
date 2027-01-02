@@ -1,8 +1,8 @@
 {
   "user": "c_m_hunt",
-  "fetched_at": "2027-01-02T04:12:35.601Z",
+  "fetched_at": "2027-01-02T10:22:15.466Z",
   "source": "rettiwt-api",
-  "generatedAt": "2027-01-02T04:12:35.601Z",
+  "generatedAt": "2027-01-02T10:22:15.466Z",
   "posts": [
     {
       "id": "2138795970154430673",
@@ -51,7 +51,7 @@
         "reply_count": 0,
         "retweet_count": 0,
         "quote_count": 0,
-        "view_count": 338
+        "view_count": 391
       }
     },
     {
@@ -72,7 +72,7 @@
         "reply_count": 0,
         "retweet_count": 0,
         "quote_count": 0,
-        "view_count": 376
+        "view_count": 439
       }
     },
     {
@@ -93,7 +93,7 @@
         "reply_count": 1,
         "retweet_count": 0,
         "quote_count": 0,
-        "view_count": 398
+        "view_count": 462
       }
     },
     {
@@ -114,7 +114,7 @@
         "reply_count": 1,
         "retweet_count": 0,
         "quote_count": 0,
-        "view_count": 436
+        "view_count": 501
       }
     },
     {
@@ -135,7 +135,7 @@
         "reply_count": 1,
         "retweet_count": 0,
         "quote_count": 0,
-        "view_count": 481
+        "view_count": 554
       }
     },
     {
@@ -156,7 +156,7 @@
         "reply_count": 1,
         "retweet_count": 0,
         "quote_count": 0,
-        "view_count": 550
+        "view_count": 634
       }
     },
     {
@@ -177,7 +177,7 @@
         "reply_count": 1,
         "retweet_count": 0,
         "quote_count": 0,
-        "view_count": 739
+        "view_count": 854
       }
     },
     {
@@ -198,7 +198,7 @@
         "reply_count": 1,
         "retweet_count": 0,
         "quote_count": 0,
-        "view_count": 1093
+        "view_count": 1263
       }
     },
     {
@@ -219,7 +219,7 @@
         "reply_count": 1,
         "retweet_count": 0,
         "quote_count": 0,
-        "view_count": 1756
+        "view_count": 2028
       }
     },
     {
@@ -236,11 +236,11 @@
       "quoted": null,
       "media": [],
       "metrics": {
-        "like_count": 93,
+        "like_count": 101,
         "reply_count": 10,
         "retweet_count": 15,
         "quote_count": 2,
-        "view_count": 10658
+        "view_count": 12771
       }
     },
     {
@@ -326,7 +326,7 @@
         "reply_count": 1,
         "retweet_count": 0,
         "quote_count": 0,
-        "view_count": 50
+        "view_count": 51
       }
     },
     {
