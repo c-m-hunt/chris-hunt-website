@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T17:13:43.460Z",
+  "generatedAt": "2027-01-02T04:15:04.040Z",
   "nowPlaying": {
     "isPlaying": false,
     "progressMs": 0,
@@ -83,21 +83,23 @@
       ]
     },
     {
+      "id": "0epOFNiUfyON9EYx7Tpr6V",
+      "name": "The Strokes",
+      "url": "https://open.spotify.com/artist/0epOFNiUfyON9EYx7Tpr6V",
+      "imageUrl": "https://i.scdn.co/image/ab6761610000517498856eea770468af6dd999d9",
+      "genres": [
+        "garage rock",
+        "indie rock",
+        "alternative rock"
+      ]
+    },
+    {
       "id": "6DlKk9ibc9dCgvyNPGNXdH",
       "name": "The K's",
       "url": "https://open.spotify.com/artist/6DlKk9ibc9dCgvyNPGNXdH",
       "imageUrl": "https://i.scdn.co/image/ab67616100005174645edb1b3c066b4f7d5c90fb",
       "genres": [
         "indie"
-      ]
-    },
-    {
-      "id": "7CajNmpbOovFoOoasH2HaY",
-      "name": "Calvin Harris",
-      "url": "https://open.spotify.com/artist/7CajNmpbOovFoOoasH2HaY",
-      "imageUrl": "https://i.scdn.co/image/ab676161000051748ebba5e60113b48de8c11f6b",
-      "genres": [
-        "edm"
       ]
     }
   ],
@@ -198,25 +200,6 @@
       }
     },
     {
-      "id": "3IPLwU2d6nETANRwM5OoLb",
-      "name": "Waist 36 Leg 32",
-      "url": "https://open.spotify.com/track/3IPLwU2d6nETANRwM5OoLb",
-      "durationMs": 230328,
-      "previewUrl": null,
-      "artists": [
-        {
-          "name": "Jamie T",
-          "url": "https://open.spotify.com/artist/3Rsr4Z96O6U3lToOiV3zBh"
-        }
-      ],
-      "album": {
-        "name": "Ghosts (100 Days of Morning)",
-        "url": "https://open.spotify.com/album/3F9ZnOWuIZZpf3oV1SvRTy",
-        "imageUrl": "https://i.scdn.co/image/ab67616d00001e02cf3960b540fd28fe3ff1bd84",
-        "releaseDate": "2026-10-09"
-      }
-    },
-    {
       "id": "2kFaKj8YhEwf2hLGAnKYwy",
       "name": "Don't Mug Yourself",
       "url": "https://open.spotify.com/track/2kFaKj8YhEwf2hLGAnKYwy",
@@ -256,6 +239,25 @@
         "url": "https://open.spotify.com/album/6hORzuqVAquk6Szm1NRoRt",
         "imageUrl": "https://i.scdn.co/image/ab67616d00001e02085259544559298a0c6d2df9",
         "releaseDate": "2014-11-07"
+      }
+    },
+    {
+      "id": "3IPLwU2d6nETANRwM5OoLb",
+      "name": "Waist 36 Leg 32",
+      "url": "https://open.spotify.com/track/3IPLwU2d6nETANRwM5OoLb",
+      "durationMs": 230328,
+      "previewUrl": null,
+      "artists": [
+        {
+          "name": "Jamie T",
+          "url": "https://open.spotify.com/artist/3Rsr4Z96O6U3lToOiV3zBh"
+        }
+      ],
+      "album": {
+        "name": "Ghosts (100 Days of Morning)",
+        "url": "https://open.spotify.com/album/3F9ZnOWuIZZpf3oV1SvRTy",
+        "imageUrl": "https://i.scdn.co/image/ab67616d00001e02cf3960b540fd28fe3ff1bd84",
+        "releaseDate": "2026-10-09"
       }
     },
     {

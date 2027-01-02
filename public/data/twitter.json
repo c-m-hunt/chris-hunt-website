@@ -1,8 +1,8 @@
 {
   "user": "c_m_hunt",
-  "fetched_at": "2027-01-01T17:50:33.335Z",
+  "fetched_at": "2027-01-02T04:12:35.601Z",
   "source": "rettiwt-api",
-  "generatedAt": "2027-01-01T17:50:33.335Z",
+  "generatedAt": "2027-01-02T04:12:35.601Z",
   "posts": [
     {
       "id": "2138795970154430673",
@@ -47,11 +47,11 @@
         }
       ],
       "metrics": {
-        "like_count": 0,
+        "like_count": 3,
         "reply_count": 0,
         "retweet_count": 0,
         "quote_count": 0,
-        "view_count": 179
+        "view_count": 338
       }
     },
     {
@@ -68,11 +68,11 @@
       "quoted": null,
       "media": [],
       "metrics": {
-        "like_count": 0,
+        "like_count": 1,
         "reply_count": 0,
         "retweet_count": 0,
         "quote_count": 0,
-        "view_count": 198
+        "view_count": 376
       }
     },
     {
@@ -89,11 +89,11 @@
       "quoted": null,
       "media": [],
       "metrics": {
-        "like_count": 0,
+        "like_count": 1,
         "reply_count": 1,
         "retweet_count": 0,
         "quote_count": 0,
-        "view_count": 205
+        "view_count": 398
       }
     },
     {
@@ -110,11 +110,11 @@
       "quoted": null,
       "media": [],
       "metrics": {
-        "like_count": 0,
+        "like_count": 1,
         "reply_count": 1,
         "retweet_count": 0,
         "quote_count": 0,
-        "view_count": 231
+        "view_count": 436
       }
     },
     {
@@ -131,11 +131,11 @@
       "quoted": null,
       "media": [],
       "metrics": {
-        "like_count": 0,
+        "like_count": 1,
         "reply_count": 1,
         "retweet_count": 0,
         "quote_count": 0,
-        "view_count": 260
+        "view_count": 481
       }
     },
     {
@@ -152,11 +152,11 @@
       "quoted": null,
       "media": [],
       "metrics": {
-        "like_count": 0,
+        "like_count": 1,
         "reply_count": 1,
         "retweet_count": 0,
         "quote_count": 0,
-        "view_count": 296
+        "view_count": 550
       }
     },
     {
@@ -173,11 +173,11 @@
       "quoted": null,
       "media": [],
       "metrics": {
-        "like_count": 0,
+        "like_count": 2,
         "reply_count": 1,
         "retweet_count": 0,
         "quote_count": 0,
-        "view_count": 378
+        "view_count": 739
       }
     },
     {
@@ -194,11 +194,11 @@
       "quoted": null,
       "media": [],
       "metrics": {
-        "like_count": 0,
+        "like_count": 2,
         "reply_count": 1,
         "retweet_count": 0,
         "quote_count": 0,
-        "view_count": 592
+        "view_count": 1093
       }
     },
     {
@@ -215,11 +215,11 @@
       "quoted": null,
       "media": [],
       "metrics": {
-        "like_count": 5,
+        "like_count": 6,
         "reply_count": 1,
         "retweet_count": 0,
         "quote_count": 0,
-        "view_count": 968
+        "view_count": 1756
       }
     },
     {
@@ -236,11 +236,11 @@
       "quoted": null,
       "media": [],
       "metrics": {
-        "like_count": 52,
-        "reply_count": 5,
-        "retweet_count": 6,
-        "quote_count": 1,
-        "view_count": 5137
+        "like_count": 93,
+        "reply_count": 10,
+        "retweet_count": 15,
+        "quote_count": 2,
+        "view_count": 10658
       }
     },
     {
@@ -261,7 +261,7 @@
         "reply_count": 0,
         "retweet_count": 0,
         "quote_count": 0,
-        "view_count": 10
+        "view_count": 11
       }
     },
     {
@@ -326,7 +326,7 @@
         "reply_count": 1,
         "retweet_count": 0,
         "quote_count": 0,
-        "view_count": 48
+        "view_count": 50
       }
     },
     {
@@ -347,7 +347,7 @@
         "reply_count": 1,
         "retweet_count": 0,
         "quote_count": 0,
-        "view_count": 25
+        "view_count": 26
       }
     },
     {
@@ -368,7 +368,7 @@
         "reply_count": 2,
         "retweet_count": 0,
         "quote_count": 0,
-        "view_count": 28
+        "view_count": 29
       }
     },
     {
